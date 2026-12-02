@@ -15,16 +15,16 @@ jobs:
     timeout-minutes: 60  # Add timeout to prevent infinite runs
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Get Python 3.8
-        uses: actions/setup-python@v5
+      - name: Get Python 3.12
+        uses: actions/setup-python@v7
         with:
-          python-version: '3.8'
+          python-version: '3.12'
       - name: Configure pip cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pip
           key: ${{ runner.os }}-pip-${{ hashFiles('**/cache/requirements.txt') }}
